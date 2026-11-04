@@ -1,0 +1,69 @@
+name: "Hugging Face Model & Dataset License Check"
+description: "Finds the Hugging Face models and datasets your code loads and checks their licenses against your actual use. Signed verdict."
+author: WritersLogic
+branding:
+  icon: cpu
+  color: blue
+inputs:
+  commercial:
+    description: "Required: true or false. Any commercial activity, revenue or business operations connected to the use."
+    required: true
+  distribution:
+    description: "Required: api (hosted service, weights stay with you), weights (you redistribute weights) or on_prem (internal use only)."
+    required: true
+  fine-tune:
+    description: "true if you fine-tune, merge, quantize or otherwise modify the models."
+    default: "false"
+  monthly-active-users:
+    description: "Monthly active users of your products and affiliates, for user-count clauses such as Llama's 700 million."
+    required: false
+  jurisdiction:
+    description: "ISO 3166-1 alpha-2 country of the licensee, e.g. DE, for regional clauses."
+    required: false
+  models:
+    description: "Hugging Face model ids, comma separated. Defaults to the ids referenced in your code and config."
+    required: false
+  datasets:
+    description: "Extra Hugging Face dataset ids, comma separated. Datasets named on the model cards are followed automatically."
+    required: false
+  api-key:
+    description: "Hub API key (X-API-KEY). Either this or wallet-private-key is required."
+    required: false
+  wallet-private-key:
+    description: "Base wallet key holding USDC; pays each call with x402 (no gas). Store it as a secret."
+    required: false
+  max-usdc-per-call:
+    description: "Refuse to pay more than this per call."
+    default: "0.50"
+  fail-on:
+    description: "block (fail on blocking findings), warn (also fail on warnings), or never"
+    default: "block"
+  hub-url:
+    description: "Hub base URL."
+    default: "https://agents.writerslogic.com"
+outputs:
+  verdict:
+    description: "pass, warn or block"
+    value: ${{ steps.run.outputs.verdict }}
+  report:
+    description: "Path to the full signed JSON response."
+    value: ${{ steps.run.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - id: run
+      uses: writerslogic/pre-merge-review-action@v1
+      with:
+        agent: ai-bom-license-resolver
+        commercial: ${{ inputs.commercial }}
+        distribution: ${{ inputs.distribution }}
+        fine-tune: ${{ inputs.fine-tune }}
+        monthly-active-users: ${{ inputs.monthly-active-users }}
+        jurisdiction: ${{ inputs.jurisdiction }}
+        models: ${{ inputs.models }}
+        datasets: ${{ inputs.datasets }}
+        api-key: ${{ inputs.api-key }}
+        wallet-private-key: ${{ inputs.wallet-private-key }}
+        max-usdc-per-call: ${{ inputs.max-usdc-per-call }}
+        fail-on: ${{ inputs.fail-on }}
+        hub-url: ${{ inputs.hub-url }}
