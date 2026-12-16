@@ -33,3 +33,7 @@ Payment: either `wallet-private-key` (a dedicated wallet holding a little USDC o
 `commercial` and `distribution` have no defaults on purpose: they decide which clauses apply. If no Hugging Face references are found, the action exits successfully without calling (or paying for) the agent.
 
 Not legal advice. Outputs: `verdict` (`pass`/`warn`/`block`) and `report`.
+
+## License
+
+[See the license for terms of use.](LICENSE)
