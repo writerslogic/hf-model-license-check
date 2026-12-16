@@ -37,3 +37,11 @@ Not legal advice. Outputs: `verdict` (`pass`/`warn`/`block`) and `report`.
 ## License
 
 [See the license for terms of use.](LICENSE)
+
+## Contributing
+
+[See the contribution guidelines.](CONTRIBUTING.md)
+
+## Security
+
+[Report vulnerabilities through the security policy.](SECURITY.md)
